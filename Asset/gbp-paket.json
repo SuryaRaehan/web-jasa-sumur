@@ -1,0 +1,115 @@
+{
+  "profileType": "service-area",
+  "showAddress": false,
+  "businessName": "Tirta Jogja",
+  "phone": "+62 878-9938-6220",
+  "website": "",
+  "hours": [
+    { "day": "Monday", "open": "08:00", "close": "17:00" },
+    { "day": "Tuesday", "open": "08:00", "close": "17:00" },
+    { "day": "Wednesday", "open": "08:00", "close": "17:00" },
+    { "day": "Thursday", "open": "08:00", "close": "17:00" },
+    { "day": "Friday", "open": "08:00", "close": "17:00" },
+    { "day": "Saturday", "open": "08:00", "close": "17:00" },
+    { "day": "Sunday", "closed": true }
+  ],
+  "baseAreaInternalOnly": "Berbah, Sleman, DI Yogyakarta",
+  "serviceAreas": [
+    "Kota Yogyakarta",
+    "Sleman",
+    "Bantul",
+    "Kulon Progo",
+    "Gunungkidul"
+  ],
+  "categoryCandidates": {
+    "primary": [
+      "Well drilling service",
+      "Water pump repair service",
+      "Plumber"
+    ],
+    "additional": [
+      "Water well contractor",
+      "Pump supplier"
+    ],
+    "note": "Pilih satu kategori utama yang paling menggambarkan layanan inti dan tersedia di akun Google Anda; tambahkan kategori lain hanya jika benar-benar dilayani."
+  },
+  "description": "Tirta Jogja melayani pengeboran sumur, perawatan sumur, serta servis dan pemasangan pompa air untuk rumah, kontrakan, dan usaha di area Yogyakarta. Tim kami datang langsung ke lokasi Anda dari basis operasional di Berbah, Sleman, tanpa outlet fisik. Setiap pengerjaan diawali konsultasi dan estimasi biaya yang disepakati sebelum mulai, dilanjutkan uji debit atau tegangan serta garansi pengerjaan. Hubungi kami lewat WhatsApp untuk jadwal survey.",
+  "services": [
+    {
+      "name": "Sumur Bor",
+      "description": "Pengeboran sumur rumah tangga dan usaha, pemasangan casing dan filter, serta uji debit air. Estimasi biaya disepakati setelah survey lokasi.",
+      "priceHintFromWebsite": "Mulai dari Rp 2,5 jt"
+    },
+    {
+      "name": "Servis & Ganti Pompa Air",
+      "description": "Diagnosa pompa tidak menyala, berisik, atau debit menurun; perbaikan komponen atau penggantian unit sesuai kebutuhan.",
+      "priceHintFromWebsite": "Jasa cek mulai Rp 150 rb"
+    },
+    {
+      "name": "Perawatan & Pencucian Sumur",
+      "description": "Pembersihan endapan, pengecekan pipa hisap, dan saran perawatan berkala agar aliran tetap lancar.",
+      "priceHintFromWebsite": "Mulai dari Rp 750 rb"
+    },
+    {
+      "name": "Instalasi Pipa & Toren",
+      "description": "Penataan jalur pipa, pemasangan toren dan kran, serta uji kebocoran setelah pengerjaan.",
+      "priceHintFromWebsite": "Estimasi sesuai kebutuhan"
+    }
+  ],
+  "qa": [
+    {
+      "question": "Apakah ada toko atau outlet yang bisa dikunjungi?",
+      "answer": "Belum ada outlet fisik. Kami adalah layanan keliling yang datang langsung ke lokasi Anda di area Yogyakarta, dengan basis operasional di Berbah, Sleman."
+    },
+    {
+      "question": "Area mana saja yang dilayani?",
+      "answer": "Kota Yogyakarta, Sleman, Bantul, Kulon Progo, dan Gunungkidul. Silakan chat WhatsApp untuk mengecek jadwal di lokasi Anda."
+    },
+    {
+      "question": "Bagaimana cara mengetahui biaya pastinya?",
+      "answer": "Konsultasi awal lewat WhatsApp gratis. Setelah survey lokasi, kami sampaikan estimasi tertulis dan biaya final disepakati sebelum pengerjaan dimulai."
+    },
+    {
+      "question": "Apakah pengerjaan bergaransi?",
+      "answer": "Ya, pemasangan dan pengerjaan kami beri garansi, dan pompa baru mengikuti garansi resmi pabrikan. Rincian garansi diberikan bersama nota setelah selesai."
+    }
+  ],
+  "reviewReplyTemplates": {
+    "positive": "Terima kasih banyak atas ulasannya, {nama}! Senang bisa membantu di {area}. Semoga airnya tetap lancar, dan kami siap membantu lagi bila diperlukan.",
+    "constructive": "Terima kasih atas masukan jujurnya, {nama}. Kami catat kendala terkait {poin} dan akan perbaiki koordinasi jadwal ke depan. Mohon maaf atas ketidaknyamanannya."
+  },
+  "firstPost": {
+    "text": "Butuh bantuan sumur bor atau servis pompa air di area Yogyakarta? Tim Tirta Jogja datang langsung ke lokasi Anda — tanpa outlet fisik, estimasi jelas sebelum pengerjaan, dan ada garansi. Chat WhatsApp kami untuk jadwal survey.",
+    "cta": "Hubungi WhatsApp",
+    "ctaUrl": "https://wa.me/6287899386220?text=Halo%2C%20saya%20butuh%20info%20layanan%20sumur%20bor%20atau%20servis%20pompa%20air%20di%20area%20Yogyakarta."
+  },
+  "verificationEvidenceIdeas": [
+    "Kendaraan operasional atau peralatan kerja dengan papan/stiker nama usaha yang sesuai profil",
+    "Stempel, kartu nama, atau seragam bertuliskan nama usaha yang sama",
+    "Dokumen usaha, izin, atau tagihan (listrik/telepon/internet) atas nama usaha yang sesuai",
+    "Rekaman verifikasi video yang menunjukkan peralatan/kendaraan dan identitas usaha secara nyata"
+  ],
+  "photoIdeas": [
+    "Foto asli proses pengeboran atau servis pompa di lokasi pelanggan (dengan izin pemilik rumah)",
+    "Foto kendaraan/peralatan kerja dengan logo atau stiker nama usaha",
+    "Foto hasil pemasangan pipa, toren, atau uji debit air",
+    "Foto tim saat bekerja, wajah tidak wajib ditampilkan"
+  ],
+  "complianceChecklist": [
+    "Cek dulu di Google Maps apakah usaha sudah terdaftar; klaim yang lama, jangan buat profil kedua",
+    "Pilih tipe service-area business dan hapus/sembunyikan alamat; jangan memakai alamat rumah, PO box, atau virtual office",
+    "Nama profil persis sama dengan nama asli di kendaraan, stempel, dan website; tanpa tambahan kata kunci atau area di kolom nama",
+    "Gunakan satu kategori utama yang paling tepat, jangan menumpuk kategori tidak relevan",
+    "Nomor telepon, jam operasional, dan website identik dengan website usaha",
+    "Deskripsi jujur, tanpa kata kunci berulang, janji berlebihan, tautan, atau nomor kontak di kolom deskripsi",
+    "Verifikasi dilakukan dari akun Google pemilik dengan bukti nyata; tanpa VPN, lokasi palsu, bot, atau pihak ketiga yang mengklaim tanpa izin",
+    "Unggah foto asli milik usaha; tanpa foto stok internet dan tanpa teks promosi atau nomor telepon di atas gambar",
+    "Minta ulasan secara netral kepada pelanggan asli; dilarang membayar, memberi insentif, atau mewajibkan rating 5 bintang",
+    "Balas ulasan dan pertanyaan secara rutin agar profil tetap aktif dan kepemilikan tidak dicabut"
+  ],
+  "pendingFields": [
+    "website (isi domain publik setelah website di-hosting)",
+    "businessName (ganti 'Tirta Jogja' dengan nama usaha asli secara konsisten di website, stempel, dan kendaraan)",
+    "googleMapsUrl (isi setelah profil terverifikasi)"
+  ]
+}
