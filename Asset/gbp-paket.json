@@ -5,13 +5,40 @@
   "phone": "+62 878-9938-6220",
   "website": "",
   "hours": [
-    { "day": "Monday", "open": "08:00", "close": "17:00" },
-    { "day": "Tuesday", "open": "08:00", "close": "17:00" },
-    { "day": "Wednesday", "open": "08:00", "close": "17:00" },
-    { "day": "Thursday", "open": "08:00", "close": "17:00" },
-    { "day": "Friday", "open": "08:00", "close": "17:00" },
-    { "day": "Saturday", "open": "08:00", "close": "17:00" },
-    { "day": "Sunday", "closed": true }
+    {
+      "day": "Monday",
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Tuesday",
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Wednesday",
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Thursday",
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Friday",
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Saturday",
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Sunday",
+      "closed": true
+    }
   ],
   "baseAreaInternalOnly": "Berbah, Sleman, DI Yogyakarta",
   "serviceAreas": [
@@ -19,7 +46,9 @@
     "Sleman",
     "Bantul",
     "Kulon Progo",
-    "Gunungkidul"
+    "Gunungkidul",
+    "Solo",
+    "Klaten"
   ],
   "categoryCandidates": {
     "primary": [
@@ -33,27 +62,23 @@
     ],
     "note": "Pilih satu kategori utama yang paling menggambarkan layanan inti dan tersedia di akun Google Anda; tambahkan kategori lain hanya jika benar-benar dilayani."
   },
-  "description": "Tirta Jogja melayani pengeboran sumur, perawatan sumur, serta servis dan pemasangan pompa air untuk rumah, kontrakan, dan usaha di area Yogyakarta. Tim kami datang langsung ke lokasi Anda dari basis operasional di Berbah, Sleman, tanpa outlet fisik. Setiap pengerjaan diawali konsultasi dan estimasi biaya yang disepakati sebelum mulai, dilanjutkan uji debit atau tegangan serta garansi pengerjaan. Hubungi kami lewat WhatsApp untuk jadwal survey.",
+  "description": "Tirta Jogja melayani pengeboran sumur, perawatan sumur, serta servis dan pemasangan pompa air untuk rumah, kontrakan, dan usaha di area Yogyakarta, Solo, dan Klaten. Tim kami datang langsung ke lokasi Anda dari basis operasional di Berbah, Sleman, tanpa outlet fisik. Setiap pengerjaan diawali konsultasi dan pengecekan kebutuhan, dilanjutkan pengerjaan rapi serta garansi pengerjaan. Hubungi kami lewat WhatsApp untuk jadwal survey.",
   "services": [
     {
       "name": "Sumur Bor",
-      "description": "Pengeboran sumur rumah tangga dan usaha, pemasangan casing dan filter, serta uji debit air. Estimasi biaya disepakati setelah survey lokasi.",
-      "priceHintFromWebsite": "Mulai dari Rp 2,5 jt"
+      "description": "Pengeboran sumur rumah tangga dan usaha, pemasangan casing dan filter, serta uji debit air."
     },
     {
       "name": "Servis & Ganti Pompa Air",
-      "description": "Diagnosa pompa tidak menyala, berisik, atau debit menurun; perbaikan komponen atau penggantian unit sesuai kebutuhan.",
-      "priceHintFromWebsite": "Jasa cek mulai Rp 150 rb"
+      "description": "Diagnosa pompa tidak menyala, berisik, atau debit menurun; perbaikan komponen atau penggantian unit sesuai kebutuhan."
     },
     {
       "name": "Perawatan & Pencucian Sumur",
-      "description": "Pembersihan endapan, pengecekan pipa hisap, dan saran perawatan berkala agar aliran tetap lancar.",
-      "priceHintFromWebsite": "Mulai dari Rp 750 rb"
+      "description": "Pembersihan endapan, pengecekan pipa hisap, dan saran perawatan berkala agar aliran tetap lancar."
     },
     {
       "name": "Instalasi Pipa & Toren",
-      "description": "Penataan jalur pipa, pemasangan toren dan kran, serta uji kebocoran setelah pengerjaan.",
-      "priceHintFromWebsite": "Estimasi sesuai kebutuhan"
+      "description": "Penataan jalur pipa, pemasangan toren dan kran, serta uji kebocoran setelah pengerjaan."
     }
   ],
   "qa": [
@@ -63,11 +88,11 @@
     },
     {
       "question": "Area mana saja yang dilayani?",
-      "answer": "Kota Yogyakarta, Sleman, Bantul, Kulon Progo, dan Gunungkidul. Silakan chat WhatsApp untuk mengecek jadwal di lokasi Anda."
+      "answer": "Kota Yogyakarta, Sleman, Bantul, Kulon Progo, Gunungkidul, Solo, Klaten, Solo, dan Klaten. Silakan chat WhatsApp untuk mengecek jadwal di lokasi Anda."
     },
     {
-      "question": "Bagaimana cara mengetahui biaya pastinya?",
-      "answer": "Konsultasi awal lewat WhatsApp gratis. Setelah survey lokasi, kami sampaikan estimasi tertulis dan biaya final disepakati sebelum pengerjaan dimulai."
+      "question": "Bagaimana proses sebelum pengerjaan dimulai?",
+      "answer": "Konsultasi awal lewat WhatsApp gratis. Setelah pengecekan lokasi, kami jelaskan kebutuhan pengerjaan dan langkah yang disarankan sebelum pekerjaan dimulai."
     },
     {
       "question": "Apakah pengerjaan bergaransi?",
@@ -79,7 +104,7 @@
     "constructive": "Terima kasih atas masukan jujurnya, {nama}. Kami catat kendala terkait {poin} dan akan perbaiki koordinasi jadwal ke depan. Mohon maaf atas ketidaknyamanannya."
   },
   "firstPost": {
-    "text": "Butuh bantuan sumur bor atau servis pompa air di area Yogyakarta? Tim Tirta Jogja datang langsung ke lokasi Anda — tanpa outlet fisik, estimasi jelas sebelum pengerjaan, dan ada garansi. Chat WhatsApp kami untuk jadwal survey.",
+    "text": "Butuh bantuan sumur bor atau servis pompa air di area Yogyakarta, Solo, dan Klaten? Tim Tirta Jogja datang langsung ke lokasi Anda - tanpa outlet fisik, penjelasan kerja jelas sebelum mulai, dan ada garansi. Chat WhatsApp kami untuk jadwal survey.",
     "cta": "Hubungi WhatsApp",
     "ctaUrl": "https://wa.me/6287899386220?text=Halo%2C%20saya%20butuh%20info%20layanan%20sumur%20bor%20atau%20servis%20pompa%20air%20di%20area%20Yogyakarta."
   },

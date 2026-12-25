@@ -1,0 +1,23 @@
+{
+  "name": "tirta-jogja",
+  "compatibility_date": "2026-03-01",
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tirta-jogja-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://tirtajogja.com"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
+  // Secrets (set via CLI, NEVER in this file):
+  // npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name tirta-jogja
+  // npx wrangler pages secret put DATA_KEY_B64 --project-name tirta-jogja
+  // npx wrangler pages secret put ADMIN_NOTIFY_WEBHOOK --project-name tirta-jogja (optional)
+}

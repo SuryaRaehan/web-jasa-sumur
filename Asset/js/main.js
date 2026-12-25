@@ -1,43 +1,14 @@
 const CONFIG = {
   businessName: "Tirta Jogja",
+  turnstileSiteKey: "", // Isi site key Turnstile Cloudflare (public). Secret tetap di server.
+  contactEndpoint: "/api/contact",
   whatsappNumber: "6287899386220",
   whatsappDisplay: "+62 878-9938-6220",
   website: "",
   googleMaps: "",
   baseArea: "Berbah, Sleman",
-  serviceAreas: ["Kota Yogyakarta", "Sleman", "Bantul", "Kulon Progo", "Gunungkidul"],
+  serviceAreas: ["Kota Yogyakarta", "Sleman", "Bantul", "Kulon Progo", "Gunungkidul", "Solo", "Klaten"],
   businessHours: "Senin - Sabtu, 08.00 - 17.00 WIB",
-  priceHints: {
-    bor: "Rp 2,5 jt",
-    servis: "Rp 150 rb",
-    rawat: "Rp 750 rb"
-  },
-  estimator: {
-    bor: { base: 1800000, perMeter: 150000, pumpAdd: 1400000 },
-    servis: { base: 150000, perMeter: 0, pumpAdd: 950000 },
-    rawat: { base: 750000, perMeter: 0, pumpAdd: 0 },
-    instalasi: { base: 650000, perMeter: 0, pumpAdd: 950000 }
-  },
-  areaMultiplier: {
-    kota: 1,
-    sleman: 1.03,
-    bantul: 1.04,
-    kulonprogo: 1.08,
-    gunungkidul: 1.12
-  },
-  serviceLabels: {
-    bor: "Sumur Bor",
-    servis: "Servis / Ganti Pompa",
-    rawat: "Perawatan & Pencucian Sumur",
-    instalasi: "Instalasi Pipa & Toren"
-  },
-  areaLabels: {
-    kota: "Kota Yogyakarta",
-    sleman: "Sleman",
-    bantul: "Bantul",
-    kulonprogo: "Kulon Progo",
-    gunungkidul: "Gunungkidul"
-  },
   seedReviews: [
     {
       id: "s1",
@@ -56,7 +27,7 @@ const CONFIG = {
       area: "Bantul",
       service: "Servis Pompa",
       rating: 5,
-      comment: "Pompa yang sebelumnya berisik kasar sudah normal lagi setelah diservis. Penjelasannya jujur, tidak langsung menyuruh ganti unit baru. Harga juga sesuai estimasi awal.",
+      comment: "Pompa yang sebelumnya berisik kasar sudah normal lagi setelah diservis. Penjelasannya jujur, tidak langsung menyuruh ganti unit baru. Pengerjaannya rapi dan jelas dari awal.",
       date: "2026-11-05",
       helpful: 11,
       source: "sample"
@@ -89,7 +60,7 @@ const CONFIG = {
       area: "Kulon Progo",
       service: "Sumur Bor",
       rating: 5,
-      comment: "Yang paling saya suka: estimasi awal dan nota akhir sama, tidak ada biaya tambahan mendadak. Casing dipasang rapi dan hasil akhirnya dikirim lewat WhatsApp.",
+      comment: "Yang paling saya suka: penjelasannya jelas dari awal dan pengerjaannya rapi. Casing dipasang rapi dan hasil akhirnya dikirim lewat WhatsApp.",
       date: "2026-09-27",
       helpful: 12,
       source: "sample"
@@ -111,7 +82,7 @@ const CONFIG = {
       area: "Kota Yogyakarta",
       service: "Servis Pompa",
       rating: 5,
-      comment: "Pompa yang sempat mati mendadak langsung normal lagi setelah diperbaiki. Teknisi datang sesuai jadwal, membawa peralatan lengkap, dan menjelaskan biaya di awal.",
+      comment: "Pompa yang sempat mati mendadak langsung normal lagi setelah diperbaiki. Teknisi datang sesuai jadwal, membawa peralatan lengkap, dan menjelaskan kondisi pompa dengan jelas.",
       date: "2026-12-16",
       helpful: 9,
       source: "sample"
@@ -193,13 +164,6 @@ function waUrl(message) {
   return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-function formatRupiahShort(amount) {
-  const rounded = Math.round(amount / 50000) * 50000;
-  if (rounded >= 1000000) {
-    return `Rp ${(rounded / 1000000).toFixed(1).replace(".", ",").replace(",0", "")} jt`;
-  }
-  return `Rp ${Math.round(rounded / 1000).toLocaleString("id-ID")} rb`;
-}
 
 function formatDate(isoDate) {
   const parsed = new Date(`${isoDate}T00:00:00`);
@@ -507,72 +471,106 @@ function setupWaLinks() {
   });
 }
 
-function setupEstimator() {
-  const form = $("#estimatorForm");
-  const service = $("#estService");
-  const depth = $("#estDepth");
-  const depthField = $("#estDepthField");
-  const depthValue = $("#estDepthValue");
-  const area = $("#estArea");
-  const pump = $("#estPump");
-  const pumpWrap = $("#estPumpWrap");
-  const result = $("#estResult");
-  const note = $("#estNote");
-  const wa = $("#estWa");
-
-  function update() {
-    const type = service.value;
-    const meters = Number(depth.value);
-    const areaKey = area.value;
-    const pumpSelected = pump.checked;
-    const rule = CONFIG.estimator[type];
-    const multiplier = CONFIG.areaMultiplier[areaKey] || 1;
-
-    depthField.hidden = type !== "bor";
-    pumpWrap.hidden = type === "rawat";
-    depthValue.textContent = `${meters} m`;
-
-    const base = (rule.base + rule.perMeter * (type === "bor" ? meters : 0)) * multiplier;
-    const low = base * 0.92 + (pumpSelected ? rule.pumpAdd : 0);
-    const high = base * 1.18 + (pumpSelected ? rule.pumpAdd : 0);
-
-    result.textContent = `${formatRupiahShort(low)} - ${formatRupiahShort(high)}`;
-    note.textContent = `Estimasi kasar untuk ${CONFIG.serviceLabels[type]}${type === "bor" ? ` ${meters} m` : ""} di ${CONFIG.areaLabels[areaKey]}${pumpSelected && type !== "rawat" ? " dengan pompa baru" : ""}. Harga final setelah survey.`;
-
-    const message = `Halo ${CONFIG.businessName}, saya ingin minta penawaran ${CONFIG.serviceLabels[type]} di area ${CONFIG.areaLabels[areaKey]}.` +
-      (type === "bor" ? ` Perkiraan kedalaman ${meters} m.` : "") +
-      (pumpSelected && type !== "rawat" ? " Termasuk pengadaan pompa air baru." : "") +
-      ` Kisaran estimasi yang saya lihat: ${result.textContent}. Mohon info jadwal survey & harga pastinya.`;
-    wa.href = waUrl(message);
-  }
-
-  form.addEventListener("input", update);
-  form.addEventListener("change", update);
-  update();
-}
-
 function setupContactForm() {
   const form = $("#contactForm");
+  if (!form) return;
   const errorBox = $("#contactError");
+  const submitBtn = $("#contactSubmit");
+  const turnstileBox = $("#cfTurnstile");
+  let turnstileWidgetId = null;
+  let turnstileToken = "";
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    errorBox.hidden = true;
-    const name = $("#cfName").value.trim();
-    if (!name) {
-      errorBox.textContent = "Mohon isi nama Anda terlebih dahulu.";
-      errorBox.hidden = false;
-      $("#cfName").focus();
+  function showError(msg) { errorBox.textContent = msg; errorBox.hidden = false; }
+  function clearError() { errorBox.textContent = ""; errorBox.hidden = true; }
+  function setBusy(busy) {
+    if (!submitBtn) return;
+    submitBtn.disabled = busy;
+    submitBtn.dataset.loading = busy ? "1" : "";
+  }
+  function getToken() {
+    const input = form.querySelector('input[name="cf-turnstile-response"]');
+    return (input && input.value) || turnstileToken || "";
+  }
+  function resetTurnstile() {
+    turnstileToken = "";
+    if (window.turnstile && turnstileWidgetId !== null) {
+      try { window.turnstile.reset(turnstileWidgetId); } catch { /* noop */ }
+    }
+  }
+  function loadTurnstile() {
+    if (!turnstileBox || !CONFIG.turnstileSiteKey) {
+      if (turnstileBox) turnstileBox.hidden = true;
       return;
     }
-    const area = $("#cfArea").value;
-    const need = $("#cfNeed").value;
-    const extra = $("#cfMessage").value.trim();
-    const message = `Halo ${CONFIG.businessName}, saya ${name} dari area ${area}. Saya butuh layanan ${need}.` +
-      (extra ? ` Keterangan: ${extra}` : "") + " Mohon info estimasi biaya & jadwalnya.";
+    const render = () => {
+      if (!window.turnstile || turnstileWidgetId !== null) return;
+      turnstileWidgetId = window.turnstile.render(turnstileBox, {
+        sitekey: CONFIG.turnstileSiteKey,
+        theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+        callback: (token) => { turnstileToken = token; clearError(); },
+        "expired-callback": () => { turnstileToken = ""; },
+        "error-callback": () => { turnstileToken = ""; }
+      });
+    };
+    if (window.turnstile) { render(); return; }
+    if (document.querySelector('script[data-turnstile="1"]')) {
+      const wait = setInterval(() => { if (window.turnstile) { clearInterval(wait); render(); } }, 50);
+      setTimeout(() => clearInterval(wait), 6000);
+      return;
+    }
+    window.__tjTurnstileOnLoad = () => { render(); };
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__tjTurnstileOnLoad&render=explicit";
+    s.async = true;
+    s.defer = true;
+    s.dataset.turnstile = "1";
+    document.head.appendChild(s);
+  }
 
-    window.open(waUrl(message), "_blank", "noopener,noreferrer");
-    showToast("Membuka WhatsApp dengan pesan Anda.");
+  loadTurnstile();
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearError();
+    const name = $("#cfName").value.trim();
+    const area = $("#cfArea").value;
+    const service = $("#cfNeed").value;
+    const message = $("#cfMessage").value.trim();
+    const company = ($("#cfCompany") && $("#cfCompany").value.trim()) || ""; // honeypot
+
+    if (!name) { showError("Mohon isi nama Anda terlebih dahulu."); $("#cfName").focus(); return; }
+    if (name.length < 2) { showError("Nama terlalu pendek."); $("#cfName").focus(); return; }
+    if (!area) { showError("Mohon pilih area lokasi."); return; }
+    if (!service) { showError("Mohon pilih kebutuhan."); return; }
+    if (CONFIG.turnstileSiteKey && !getToken()) { showError("Mohon selesaikan verifikasi keamanan."); return; }
+
+    const payload = { name, area, service, message, company, turnstileToken: getToken() };
+    const fallbackWa = () => {
+      const text = `Halo ${CONFIG.businessName}, saya ${name} dari area ${area}. Saya butuh layanan ${service}.` +
+        (message ? ` Keterangan: ${message}` : "") + " Mohon info jadwal survei dan penanganannya.";
+      window.open(waUrl(text), "_blank", "noopener,noreferrer");
+    };
+
+    setBusy(true);
+    try {
+      const endpoint = CONFIG.contactEndpoint || "/api/contact";
+      const resp = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) throw new Error((data && data.error) || "Gagal mengirim");
+      form.reset();
+      resetTurnstile();
+      showToast("Permintaan terkirim aman. Kami akan menghubungi Anda.");
+    } catch (err) {
+      resetTurnstile();
+      showError("Pengiriman aman gagal. Anda bisa lanjut via WhatsApp.");
+      showToast("Gagal kirim ke server. Buka WhatsApp?", "Buka WA", fallbackWa);
+    } finally {
+      setBusy(false);
+    }
   });
 }
 
@@ -720,10 +718,6 @@ function setupBrand() {
   });
   $("#businessHours").textContent = CONFIG.businessHours;
   $("#currentYear").textContent = String(new Date().getFullYear());
-  $$("[data-price]").forEach((el) => {
-    const value = CONFIG.priceHints[el.dataset.price];
-    if (value) el.textContent = value;
-  });
   $$("[data-maps-link]").forEach((el) => {
     if (CONFIG.googleMaps) {
       el.href = CONFIG.googleMaps;
@@ -748,7 +742,7 @@ function setupBrand() {
       console.warn("Schema LocalBusiness tidak dapat diperbarui.");
     }
   }
-  document.title = `Jasa Sumur Bor & Servis Pompa Air Jogja | ${CONFIG.businessName}`;
+  document.title = `Jasa Sumur Bor & Servis Pompa Air Jogja Solo Klaten | ${CONFIG.businessName}`;
 }
 
 function init() {
@@ -759,7 +753,6 @@ function init() {
   setupReveal();
   setupFaq();
   setupCopyPhone();
-  setupEstimator();
   setupContactForm();
   const starPicker = setupStarPicker();
   setupReviewForm(starPicker);
@@ -768,3 +761,4 @@ function init() {
 }
 
 init();
+

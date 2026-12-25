@@ -1,0 +1,4 @@
+﻿TURNSTILE_SECRET_KEY=replace_me
+DATA_KEY_B64=replace_with_32_byte_base64_key
+ALLOWED_ORIGIN=https://tirtajogja.com
+# ADMIN_NOTIFY_WEBHOOK=https://...
